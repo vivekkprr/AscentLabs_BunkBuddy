@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BunkBuddy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@600&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>BunkBuddy</h1>
+    <svg viewBox="0 0 200 12" aria-hidden="true"><path d="M2 8 Q30 1 55 7 T110 6 T198 4"/></svg>
+    <p>Bunk responsibly 😎 (75% or the HOD finds you)</p>
+  </header>
+
+  <main>
+    <!-- 1. Dashboard: filled by script.js -->
+    <section id="dashboard" class="notes"></section>
+
+    <!-- 2. Semester setup -->
+    <section>
+      <h2>Semester setup</h2>
+      <div class="row">
+        <label>Start date <input type="date" id="startDate"></label>
+        <label>Last instructional day <input type="date" id="endDate"></label>
+        <label class="check"><input type="checkbox" id="hasSaturday"> We have Saturday classes</label>
+      </div>
+      <div class="row">
+        <label>Holiday <input type="date" id="holidayDate"></label>
+        <button id="addHoliday">Add holiday</button>
+      </div>
+      <div id="holidayList" class="row"></div>
+      <p id="semesterInfo" class="highlight"></p>
+    </section>
+
+    <!-- 3. Timetable -->
+    <section>
+      <h2>Weekly timetable</h2>
+      <p>Tap a box to add or edit a lecture. <button id="loadSample">Load sample timetable</button> <button id="unloadSample">Unload timetable</button></p>
+      <div class="scroll"><table id="timetable"></table></div>
+    </section>
+
+    <!-- 4. Attendance and per-subject bunk analysis -->
+    <section>
+      <h2>Attendance</h2>
+      <div id="subjectList" class="notes"></div>
+    </section>
+
+    <!-- 5. Bunk planner -->
+    <section>
+      <h2>Bunk planner</h2>
+      <h3>This week</h3>
+      <div id="weekPlan"></div>
+      <h3>This month</h3>
+      <div id="monthPlan"></div>
+    </section>
+  </main>
+
+  <!-- Popup used to add / edit a timetable slot -->
+  <dialog id="slotDialog">
+    <form method="dialog" id="slotForm">
+      <h3 id="dialogTitle">Lecture</h3>
+      <label>Pick a subject <select id="subjectSelect"></select></label>
+      <label>Name <input id="subjectName" required maxlength="30"></label>
+      <label>Color tag <input type="color" id="subjectColor"></label>
+      <label class="check"><input type="checkbox" id="subjectEssential"> Essential (never suggest bunking)</label>
+      <div class="row">
+        <button value="save">Save</button>
+        <button value="clear" formnovalidate>Clear slot</button>
+        <button value="cancel" formnovalidate>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
