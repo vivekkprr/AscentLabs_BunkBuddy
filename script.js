@@ -2,7 +2,6 @@
 const STORAGE_KEY = 'bunkbuddy';
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const TIMES = ['9:30 - 10:30', '10:30 - 11:30', '11:30 - 12:30', '12:30 - 1:30', '2:30 - 3:30', '3:30 - 4:30'];
-const FIRST_AFTERNOON_SLOT = 4;
 
 // Everything the app remembers lives in this one object
 let state = {
@@ -103,31 +102,12 @@ function nextSafeDay(dates) {
   return found ? toKey(found) : null;
 }
 
-// Lower risk = better time to bunk
-function rankBunkTimes() {
-  const options = [];
-  DAYS.slice(0, daysPerWeek()).forEach((dayName, day) => {
-    ['morning', 'afternoon'].forEach(half => {
-      const lectures = lecturesOn(day).filter(l => (l.slot >= FIRST_AFTERNOON_SLOT) === (half === 'afternoon'));
-      if (!lectures.length) return;
-      const risks = lectures.map(({ subject }) => {
-        if (subject.essential) return 3;
-        if (!skippable(subject.attended, subject.total)) return 2;
-        return percentage(subject.attended, subject.total) < 80 ? 1 : 0;
-      });
-      const risk = risks.reduce((a, b) => a + b, 0) / risks.length;
-      if (risk < 2) options.push({ label: dayName + ' ' + half, risk });
-    });
-  });
-  return options.sort((a, b) => a.risk - b.risk).slice(0, 3);
-}
-
 /* ========== 4. Drawing the page ========== */
 function renderAll() {
   renderSemester();
   renderTimetable();
   renderSubjects();
-  renderDashboardAndPlanner();
+  renderDashboard();
 }
 
 function renderSemester() {
@@ -181,7 +161,7 @@ function renderSubjects() {
   }).join('') || '<p>No subjects yet. Add one from the timetable.</p>';
 }
 
-function renderDashboardAndPlanner() {
+function renderDashboard() {
   const attended = state.subjects.reduce((sum, s) => sum + s.attended, 0);
   const total = state.subjects.reduce((sum, s) => sum + s.total, 0);
   const overall = percentage(attended, total);
@@ -200,26 +180,6 @@ function renderDashboardAndPlanner() {
   byId('dashboard').innerHTML = cards.map(([title, value, note]) =>
     `<div class="note">${title}<strong>${value}</strong>${note}</div>`).join('');
 
-  // This week (on Sunday, or Saturday without classes, show next week)
-  let monday = addDays(today, -dayIndex(today));
-  if (dayIndex(today) >= daysPerWeek()) monday = addDays(monday, 7);
-  const sunday = addDays(monday, 6);
-  const week = findSafeSkips(upcoming.filter(d => d >= monday && d <= sunday));
-
-  byId('weekPlan').innerHTML = week.filter(d => d.lectures.length).map(day =>
-    `<p><b>${niceDate(day.key)}:</b> ${day.lectures.map(l =>
-      `<span class="${l.safe ? 'skip' : ''}">${l.time} ${escapeHtml(l.subject.name)} (${l.safe ? 'safe to skip' : 'attend'})</span>`
-    ).join(', ')}</p>`).join('') || '<p>Nothing to plan. Set dates and fill the timetable.</p>';
-
-  // Rest of this month
-  const monthDates = upcoming.filter(d => d.getMonth() === today.getMonth() && d.getFullYear() === today.getFullYear());
-  const safeCount = findSafeSkips(monthDates).flatMap(d => d.lectures).filter(l => l.safe).length;
-  const best = rankBunkTimes();
-  byId('monthPlan').innerHTML =
-    `<p class="highlight">About ${safeCount} safe skips for the rest of this month.</p>` +
-    (best.length
-      ? '<ul>' + best.map((o, i) => `<li>${o.label}${i === 0 ? ' is safest' : ' is a backup'}</li>`).join('') + '</ul>'
-      : '<p>No safe time slot right now. Attendance first, nap later.</p>');
 }
 
 /* ========== 5. Events ========== */
