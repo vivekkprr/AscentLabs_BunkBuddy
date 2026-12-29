@@ -15,10 +15,8 @@
   </header>
 
   <main>
-    <!-- 1. Dashboard: filled by script.js -->
     <section id="dashboard" class="notes"></section>
 
-    <!-- 2. Semester setup -->
     <section>
       <h2>Semester setup</h2>
       <div class="row">
@@ -34,14 +32,12 @@
       <p id="semesterInfo" class="highlight"></p>
     </section>
 
-    <!-- 3. Timetable -->
     <section>
       <h2>Weekly timetable</h2>
       <p>Tap a box to add or edit a lecture. <button id="loadSample">Load sample timetable</button> <button id="unloadSample">Unload timetable</button></p>
       <div class="scroll"><table id="timetable"></table></div>
     </section>
 
-    <!-- 4. Attendance and per-subject bunk analysis -->
     <section>
       <h2>Attendance</h2>
       <div id="subjectList" class="notes"></div>
@@ -49,7 +45,6 @@
 
   </main>
 
-  <!-- Popup used to add / edit a timetable slot -->
   <dialog id="slotDialog">
     <form method="dialog" id="slotForm">
       <h3 id="dialogTitle">Lecture</h3>

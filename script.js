@@ -1,9 +1,7 @@
-/* ========== 1. Constants and saved data ========== */
 const STORAGE_KEY = 'bunkbuddy';
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const TIMES = ['9:30 - 10:30', '10:30 - 11:30', '11:30 - 12:30', '12:30 - 1:30', '2:30 - 3:30', '3:30 - 4:30'];
 
-// Everything the app remembers lives in this one object
 let state = {
   startDate: '', endDate: '', hasSaturday: false,
   holidays: [],      // ['2027-01-26', ...]
@@ -19,7 +17,6 @@ function loadState() {
   }
 }
 
-// Call this after every change: save, then redraw
 function saveAndRender() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -29,11 +26,9 @@ function saveAndRender() {
   renderAll();
 }
 
-/* ========== 2. Small helpers ========== */
 const byId = id => document.getElementById(id);
 const findSubject = id => state.subjects.find(subject => subject.id === id);
 
-// Stops a subject name from being treated as HTML
 const escapeHtml = text => text.replace(/[&<>"]/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -50,7 +45,6 @@ function isClassDay(date) {
   return dayIndex(date) < daysPerWeek() && !state.holidays.includes(toKey(date));
 }
 
-// All class days from start date to end date
 function getClassDays() {
   const days = [];
   if (!state.startDate || !state.endDate) return days;
@@ -61,23 +55,20 @@ function getClassDays() {
   return days;
 }
 
-// Lectures on a given weekday, in time order
 function lecturesOn(day) {
   return TIMES.map((time, slot) => ({ time, slot, subject: findSubject(state.slots[day + '-' + slot]) }))
     .filter(lecture => lecture.subject && !lecture.subject.isBreak);
 }
 
-/* ========== 3. The 75% logic ========== */
 const percentage = (attended, total) => (total ? (attended / total) * 100 : null);
 
-// floor((attended - 0.75 * total) / 0.75), rewritten with whole numbers
+// (attended - 0.75*total) / 0.75, kept in whole numbers
 const skippable = (attended, total) => Math.max(0, Math.floor((4 * attended - 3 * total) / 3));
 
 // Lectures to attend in a row to climb back to 75%
 const classesNeeded = (attended, total) => Math.max(0, 3 * total - 4 * attended);
 
-/* Goes through the dates in order and marks lectures as skippable
-   until each subject's skip budget runs out. */
+// use up each subject's skips in date order
 function findSafeSkips(dates) {
   const budget = {};
   state.subjects.forEach(s => budget[s.id] = s.essential ? 0 : skippable(s.attended, s.total));
@@ -102,7 +93,6 @@ function nextSafeDay(dates) {
   return found ? toKey(found) : null;
 }
 
-/* ========== 4. Drawing the page ========== */
 function renderAll() {
   renderSemester();
   renderTimetable();
@@ -182,7 +172,6 @@ function renderDashboard() {
 
 }
 
-/* ========== 5. Events ========== */
 // Semester settings
 ['startDate', 'endDate'].forEach(id => byId(id).addEventListener('change', event => {
   state[id] = event.target.value;
@@ -284,7 +273,6 @@ byId('subjectList').addEventListener('change', event => {
   saveAndRender();
 });
 
-/* ========== Sample data (for trying out the app) ========== */
 function loadSample() {
   const hasData = state.subjects.length > 0;
   if (hasData && !confirm('This replaces your subjects, attendance and timetable. Continue?')) return;
@@ -329,6 +317,5 @@ byId('unloadSample').addEventListener('click', () => {
   saveAndRender();
 });
 
-/* ========== 6. Start the app ========== */
 loadState();
 renderAll();

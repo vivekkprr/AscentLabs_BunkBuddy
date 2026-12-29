@@ -1,4 +1,4 @@
-/* ===== Colors ===== */
+/* colors */
 :root {
   --paper: #fdfcf7;
   --ink: #222;
@@ -27,7 +27,7 @@ header svg { display: none; }
 
 .highlight { background: var(--highlight); display: inline-block; padding: 0 6px; }
 
-/* ===== Form controls ===== */
+/* form controls */
 input, select, button { font: inherit; color: inherit; }
 input, select, button { border: 1px solid #888; border-radius: 4px; padding: 3px 8px; background: #fff; max-width: 100%; }
 button { cursor: pointer; }
@@ -36,13 +36,13 @@ button:hover { background: var(--highlight); }
 label { display: flex; flex-direction: column; }
 label.check { flex-direction: row; gap: 6px; align-items: center; }
 
-/* ===== Cards ===== */
+/* cards */
 .notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 12px; }
 .note { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
 .note strong { display: block; font-size: 1.8rem; overflow-wrap: anywhere; }
 .note input[type="number"] { width: 65px; }
 
-/* ===== Progress bar with a 75% marker ===== */
+/* progress bar with a 75% marker */
 .bar { position: relative; height: 10px; background: #e8e8e8; margin: 6px 0; }
 .bar span { display: block; height: 100%; background: var(--safe); }
 .bar.low span { background: var(--danger); }
@@ -51,13 +51,13 @@ label.check { flex-direction: row; gap: 6px; align-items: center; }
 .safe-text { color: var(--safe); }
 .danger-text { color: var(--danger); }
 
-/* ===== Timetable ===== */
+/* timetable */
 .scroll { overflow-x: auto; }
 table { width: 100%; min-width: 520px; border-collapse: collapse; background: #fff; }
 th, td { border: 1px solid var(--line); text-align: center; padding: 2px; }
 td button { width: 100%; min-height: 42px; border: 0; background: transparent; }
 
-/* ===== Planner and popup ===== */
+/* planner and popup */
 ul { padding-left: 20px; margin: 4px 0; }
 .skip { background: var(--highlight); }
 dialog { border: 1px solid #888; border-radius: 6px; width: min(340px, 92vw); }
